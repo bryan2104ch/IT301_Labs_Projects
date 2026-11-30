@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student</title>
+</head>
+
+<body>
+
+    <h2 id="studentName"></h2>
+    <p>Grade: <span id="studentGrade"></span></p>
+
+
+    <!-- Connects to Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <!-- Accesses the database -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <!-- Handles user login -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+    <script>
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD3JWkaeQV1nyCXraT3O11dfK2vB6GDDKE",
+            authDomain: "studentdatabase-cb973.firebaseapp.com",
+            projectId: "studentdatabase-cb973",
+            storageBucket: "studentdatabase-cb973.firebasestorage.app",
+            messagingSenderId: "767210801284",
+            appId: "1:767210801284:web:f273c4ae80c72b93b79ad1",
+            measurementId: "G-E64BC65GT9"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+
+        const auth = firebase.auth();
+
+    </script>
+
+</body>
+
+</html>
