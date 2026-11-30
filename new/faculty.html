@@ -23,9 +23,17 @@
         <button type="button" id="get">Get Data</button>
     </form>
 
-    <!-- Firebase Libraries -->
+    <h2>Student Information</h2>
+    <p id="result"></p>
+
+    <!-- Connects to Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+
+    <!-- Accesses the database -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <!-- Handles user login -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 
     <script>
         // Firebase configuration
@@ -42,60 +50,75 @@
         // Connect to Firebase
         firebase.initializeApp(firebaseConfig);
 
-        // Connect to Firestore
+        // Connect to Firestore and Authentication
         const db = firebase.firestore();
+        const auth = firebase.auth();
 
+        // Get HTML elements
         const name = document.getElementById('name');
         const grade = document.getElementById('grade');
         const push = document.getElementById('push');
         const get = document.getElementById('get');
 
 
-        push.addEventListener('click', async function (event) {
+        // Push Data to Firebase
+        push.addEventListener('click', async function () {
 
             try {
+                if (name.value.trim() === "" || grade.value === "") {
+                    return;
+                }
 
-                const docRef = await db.collection('students').add({
-                    name: name.value,
+                const snapshot = await db.collection('Users')
+                    .where('name', '==', name.value.trim())
+                    .where('role', '==', 'student')
+                    .get();
+
+                const uid = snapshot.docs[0].id;
+
+                await db.collection('students').doc(uid).set({
+                    name: name.value.trim(),
                     grade: Number(grade.value),
                     pass: Number(grade.value) > 50 ? 'pass' : 'fail'
-                });
+                }, { merge: true });
 
-                alert('Your data saved successfully');
 
             } catch (error) {
                 console.error("Firebase error:", error);
-                alert("Could not save your data.");
             }
         });
 
-
         // Get Data from Firebase
-        get.addEventListener('click', async function (event) {
-
+        get.addEventListener('click', async function () {
+            const result = document.getElementById('result');
             try {
 
-                const snapshot = await db.collection('students').get();
+                const snapshot = await db.collection('students')
+                    .where('name', '==', name.value.trim())
+                    .get();
+
+                if (snapshot.empty) {
+                    result.textContent = "Student not found.";
+                    return;
+                }
+
+                result.textContent = "";
 
                 snapshot.forEach(doc => {
-
-                    console.log(`Name: ${doc.data().name}
-                    Grade: ${doc.data().grade}
-                    Pass: ${doc.data().pass}`);
-
+                    const data = doc.data();
+                    result.textContent += `
+                Name: ${data.name}
+                Grade: ${data.grade}
+                Status: ${data.pass}
+            `;
                 });
 
             } catch (error) {
-
-                console.error("Firebase error:", error);
-                alert("Could not retrieve your data.");
-
+                console.error(error);
             }
-
         });
 
     </script>
 
 </body>
-
 </html>
