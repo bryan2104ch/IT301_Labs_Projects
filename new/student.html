@@ -12,7 +12,6 @@
     <h2 id="studentName"></h2>
     <p>Grade: <span id="studentGrade"></span></p>
 
-
     <!-- Connects to Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <!-- Accesses the database -->
@@ -36,10 +35,31 @@
         // Connect to Firebase
         firebase.initializeApp(firebaseConfig);
 
-        // Connect to Firestore
         const db = firebase.firestore();
-
         const auth = firebase.auth();
+
+        auth.onAuthStateChanged(async function (user) {
+
+            if (user === null) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                const snapshot = await db.collection("students").doc(user.uid).get();
+                if (snapshot.exists) {
+                    document.getElementById("studentName").textContent = snapshot.data().name;
+                    document.getElementById("studentGrade").textContent = snapshot.data().grade;
+                } else {
+                    console.log("Student record not found.");
+                    document.getElementById("studentGrade").textContent = "Not available";
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
+
+        });
 
     </script>
 

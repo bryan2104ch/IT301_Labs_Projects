@@ -64,24 +64,9 @@
 
                 const uid = cred.user.uid;
 
-                console.log("Step 1: Login successful");
-
-                // STEP 2: Get user document
                 const userDoc = await db.collection("Users").doc(uid).get();
 
-                console.log("Step 2: Firestore document retrieved");
-
-                if (!userDoc.exists) {
-                    console.log("User document does not exist");
-                    message.textContent = "User not found in Firestore.";
-                    return;
-                }
-
-                console.log("Step 3: User document exists");
-
                 const role = userDoc.data().role;
-
-                console.log("Step 4: User role:", role);
 
                 if (role === "faculty") {
                     window.location.href = "faculty.html";
@@ -92,10 +77,7 @@
                 }
 
             } catch (error) {
-                console.error("Error code:", error.code);
-                console.error("Error message:", error.message);
-
-                message.textContent = error.message;
+                console.error(error);
             }
 
         });
