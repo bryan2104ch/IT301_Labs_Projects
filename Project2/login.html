@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="planner">Digital Planner</span>
+        </div>
+    </header>
+
+
+    <main>
+        <form class="loginForm">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" class="signinText">
+            <br><br>
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" class="signinText">
+            <br><br>
+
+            <button type="button" class="signin" id="log">Sign in</button>
+
+            <p id="message"></p>
+
+        </form>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+
+
+</body>
+
+
+</html>
