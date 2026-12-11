@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <span class="planner">Digital Planner</span>
+      <button id="logout">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <div>
+        <h1>Assignment & Task Tracker</h1>
+        <h1 class="date" id="today"></h1>
+      </div>
+    </section>
+
+    <section class="summary">
+      <article>
+        <span>All Assignments</span>
+        <strong id="total"></strong>
+      </article>
+      <article>
+        <span>Pending</span>
+        <strong id="pending"></strong>
+      </article>
+      <article>
+        <span>Completed</span>
+        <strong id="done"></strong>
+      </article>
+    </section>
+
+    <section class="add">
+      <h2>Add Assignments</h2>
+      <p class="rules">Fill in all the boxes.</p>
+      <form id="assignmentForm">
+        <div class="filters">
+          <label>Name of Task <input id="taskName" type="text" placeholder="Name of Task" required>
+          </label>
+          <label>Class <input id="className" type="text" placeholder="Class Name" required>
+          </label>
+          <label>Due Date <input id="dueDate" type="date" required>
+          </label>
+          <label>Type <select id="taskType" required>
+              <option value="">Select Type</option>
+              <option>Homework</option>
+              <option>Exam</option>
+              <option>Quiz</option>
+              <option>Project/Lab</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <button type="submit" id="addAssignment">Add Assignment</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="remove">
+      <h2>Filter Assignments</h2>
+      <p class="rules">Fill in at least one box.</p>
+      <div class="filters">
+        <label>Search Assignment <input id="search" type="search" placeholder="Search assignments">
+        </label>
+        <label>Class <input id="filterClass" type="search" placeholder="Class Name">
+        </label>
+        <label>Due Date <input id="filterDate" type="date">
+        </label>
+        <label>Type <select id="filterType">
+            <option value="">Select Type</option>
+            <option>Homework</option>
+            <option>Exam</option>
+            <option>Quiz</option>
+            <option>Project/Lab</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <button type="button" id="clearFilters">Clear Filters</button>
+        <button type="button" id="applyFilters">Apply Filters</button>
+      </div>
+    </section>
+
+    <section class="display">
+
+      <h2>All Assignments</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Due Date</th>
+              <th>Assignment</th>
+              <th>Class</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="assignmentList">
+          </tbody>
+
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
